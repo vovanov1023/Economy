@@ -16,7 +16,7 @@ public interface BankAccountRepository {
      *
      * @param playerUUID player UUID
      */
-    void createNewAccount(UUID playerUUID);
+    EconomyUser createNewAccount(UUID playerUUID);
 
     /**
      * Loads the user data from the database.

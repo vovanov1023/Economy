@@ -61,7 +61,7 @@ public final class Economy extends JavaPlugin implements Listener {
 
         setupVault();
 
-        Bukkit.getScheduler().runTaskTimerAsynchronously(this, task -> userService.saveUsers(), 6000, 6000);
+        Bukkit.getScheduler().runTaskTimerAsynchronously(this, () -> userService.saveUsers(), 6000, 6000);
 
         DiscordIntegrationService discord = DiscordIntegrationService.getInstance();
         discord.initialiseBot(config.getBotToken(), config.getChannelId());

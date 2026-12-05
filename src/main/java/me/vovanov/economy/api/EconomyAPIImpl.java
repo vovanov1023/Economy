@@ -1,11 +1,11 @@
 package me.vovanov.economy.api;
 
 import me.vovanov.economy.model.ATM;
+import me.vovanov.economy.model.CreditEntry;
+import me.vovanov.economy.model.CreditOffer;
 import me.vovanov.economy.model.EconomyUser;
 import me.vovanov.economy.model.enums.TransactionResult;
 import me.vovanov.economy.services.ATMService;
-import me.vovanov.economy.services.ConfigService;
-import me.vovanov.economy.services.DiscordIntegrationService;
 import me.vovanov.economy.services.EconomyUserService;
 import org.bukkit.entity.Player;
 
@@ -132,5 +132,35 @@ public class EconomyAPIImpl implements EconomyAPI {
     @Override
     public List<ATM> getATMList() {
         return atmService.getATMList();
+    }
+
+    @Override
+    public TransactionResult offerCredit(UUID bankerId, UUID debtorId, int amount, double dailyRate, int days) {
+        return null;
+    }
+
+    @Override
+    public TransactionResult acceptCredit(UUID debtorId, UUID offerId) {
+        return null;
+    }
+
+    @Override
+    public TransactionResult declineCredit(UUID debtorId, UUID offerId) {
+        return null;
+    }
+
+    @Override
+    public TransactionResult payCredit(UUID bankerId, UUID debtorId, UUID creditId, int amount) {
+        return null;
+    }
+
+    @Override
+    public List<CreditOffer> getPendingOffers(UUID debtorId) {
+        return List.of();
+    }
+
+    @Override
+    public List<CreditEntry> getActiveCredits(UUID debtorId) {
+        return List.of();
     }
 }

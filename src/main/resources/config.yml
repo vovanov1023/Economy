@@ -5,3 +5,6 @@ currency: deepslate_diamond_ore
 currency-alias: DO
 atm-block: lodestone
 atm-radius: 4
+
+bank-account-uuid: "00000000-0000-0000-0000-000000000001"
+overdue-interest-multiplier: 2.0

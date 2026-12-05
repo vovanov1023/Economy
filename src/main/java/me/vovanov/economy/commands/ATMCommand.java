@@ -146,7 +146,7 @@ public class ATMCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage("Invalid ID");
             }
         } else {
-            sender.sendMessage("Nut inaf orgomeents");
+            sender.sendMessage("Not enough arguments");
         }
     }
 

@@ -45,15 +45,20 @@ public class SQLiteBankAccountRepository implements BankAccountRepository {
     }
 
     @Override
-    public void createNewAccount(UUID playerUUID) {
+    public EconomyUser createNewAccount(UUID playerUUID) {
         String query = "INSERT OR IGNORE INTO accounts (uuid, balance) VALUES (?, 0);";
         try (Connection conn = dbManager.getConnection();
              PreparedStatement ps = conn.prepareStatement(query)) {
             ps.setString(1, playerUUID.toString());
-            ps.executeUpdate();
+            int affectedRows = ps.executeUpdate();
+            if (affectedRows == 0) {
+                return load(playerUUID);
+            }
+            return new EconomyUser(0, playerUUID, new ArrayList<>());
         } catch (SQLException e) {
             Economy.getInstance().getLogger().severe("Couldn't create an account for " + playerUUID + ": " + e.getMessage());
         }
+        return null;
     }
 
     @Override

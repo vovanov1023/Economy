@@ -1,6 +1,8 @@
 package me.vovanov.economy.api;
 
 import me.vovanov.economy.model.ATM;
+import me.vovanov.economy.model.CreditEntry;
+import me.vovanov.economy.model.CreditOffer;
 import me.vovanov.economy.model.enums.TransactionResult;
 import org.bukkit.entity.Player;
 
@@ -53,18 +55,28 @@ public interface EconomyAPI {
     void createBankAccount(UUID userID);
 
     /**
-     * atm create
-     * */
+     * Registers a new ATM at the given world coordinates.
+     *
+     * @param x         X coordinate
+     * @param y         Y coordinate
+     * @param z         Z coordinate
+     * @param worldName name of the world
+     * @return the created ATM instance, or null if creation failed
+     */
     ATM createATM(int x, int y, int z, String worldName);
 
     /**
-     * atm remove
-     * */
+     * Removes an ATM by its ID.
+     *
+     * @param id ATM ID
+     */
     void removeATM(int id);
 
     /**
-     * atm immutable list gete
-     * */
+     * Returns an unmodifiable list of all registered ATMs.
+     *
+     * @return list of ATMs
+     */
     List<ATM> getATMList();
 
     /**
@@ -74,12 +86,33 @@ public interface EconomyAPI {
     boolean isNearATM(Player player);
 
     /**
-     * get if thingy existe
-     * */
+     * Checks whether an ATM exists at the specified coordinates.
+     *
+     * @param x         X coordinate
+     * @param y         Y coordinate
+     * @param z         Z coordinate
+     * @param worldName name of the world
+     * @return true if an ATM exists at that location
+     */
     boolean doesATMExist(int x, int y, int z, String worldName);
 
     /**
-     * get if thingy existe
-     * */
+     * Checks whether an ATM exists with the given ID.
+     *
+     * @param id ATM ID
+     * @return true if an ATM with that ID exists
+     */
     boolean doesATMExist(int id);
+
+    TransactionResult offerCredit(UUID bankerId, UUID debtorId, int amount, double dailyRate, int days);
+
+    TransactionResult acceptCredit(UUID debtorId, UUID offerId);
+
+    TransactionResult declineCredit(UUID debtorId, UUID offerId);
+
+    TransactionResult payCredit(UUID bankerId, UUID debtorId, UUID creditId, int amount);
+
+    List<CreditOffer> getPendingOffers(UUID debtorId);
+
+    List<CreditEntry> getActiveCredits(UUID debtorId);
 }

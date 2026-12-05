@@ -27,8 +27,11 @@ public class EconomyUserService {
     }
 
     public EconomyUser createBankAccount(UUID playerID) {
-        repository.createNewAccount(playerID);
-        return getUser(playerID);
+        EconomyUser newUser = repository.createNewAccount(playerID);
+        if (newUser != null) {
+            economyUserMap.put(playerID, newUser);
+        }
+        return newUser;
     }
 
     public EconomyUser createBankAccount(OfflinePlayer player) {

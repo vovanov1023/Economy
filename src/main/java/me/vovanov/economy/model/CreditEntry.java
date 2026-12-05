@@ -1,7 +1,5 @@
 package me.vovanov.economy.model;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.UUID;
 
 public class CreditEntry {
@@ -33,16 +31,6 @@ public class CreditEntry {
 
     public boolean isOverdue() {
         return deadline < System.currentTimeMillis();
-    }
-
-    public Map<String, Object> serialize() {
-        Map<String, Object> map = new HashMap<>();
-        map.put("id", id.toString());
-        map.put("amount", amount);
-        map.put("original-principal", originalPrincipal);
-        map.put("interest-rate", interestRate);
-        map.put("deadline", deadline);
-        return map;
     }
 
     public void withdraw(int toWithdraw) {

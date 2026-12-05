@@ -1,12 +1,23 @@
 package me.vovanov.economy.services;
 
 import me.vovanov.economy.model.CreditEntry;
+import me.vovanov.economy.model.CreditOffer;
 import me.vovanov.economy.model.EconomyUser;
 import me.vovanov.economy.model.enums.TransactionResult;
 
+import java.util.List;
 import java.util.UUID;
 
 public class CreditService {
+
+    private final EconomyUserService userService;
+
+    public CreditService(EconomyUserService userService) {
+        this.userService = userService;
+    }
+
+    private List<CreditOffer> creditOffers;
+    private List<CreditEntry> credits;
 
     public static TransactionResult issueCredit(EconomyUser debtor, int amount, double interestRate, long deadline) {
         if (deadline < 0) return TransactionResult.INVALID_DEADLINE;

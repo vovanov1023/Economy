@@ -60,6 +60,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s player name
      * @deprecated
      */
+    @Deprecated
     @Override
     public boolean hasAccount(String s) {
         OfflinePlayer player = resolvePlayer(s);
@@ -77,6 +78,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s1 world name (ignored — economy is global)
      * @deprecated
      */
+    @Deprecated
     @Override
     public boolean hasAccount(String s, String s1) {
         return hasAccount(s);
@@ -93,6 +95,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s player name
      * @deprecated
      */
+    @Deprecated
     @Override
     public double getBalance(String s) {
         OfflinePlayer player = resolvePlayer(s);
@@ -111,6 +114,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s1 world name (ignored)
      * @deprecated
      */
+    @Deprecated
     @Override
     public double getBalance(String s, String s1) {
         return getBalance(s);
@@ -128,6 +132,7 @@ public class VaultEconomyProvider implements Economy {
      * @param v amount
      * @deprecated
      */
+    @Deprecated
     @Override
     public boolean has(String s, double v) {
         OfflinePlayer player = resolvePlayer(s);
@@ -148,6 +153,7 @@ public class VaultEconomyProvider implements Economy {
      * @param v  amount
      * @deprecated
      */
+    @Deprecated
     @Override
     public boolean has(String s, String s1, double v) {
         return has(s, v);
@@ -165,6 +171,7 @@ public class VaultEconomyProvider implements Economy {
      * @param v amount
      * @deprecated
      */
+    @Deprecated
     @Override
     public EconomyResponse withdrawPlayer(String s, double v) {
         OfflinePlayer player = resolvePlayer(s);
@@ -193,6 +200,7 @@ public class VaultEconomyProvider implements Economy {
      * @param v  amount
      * @deprecated
      */
+    @Deprecated
     @Override
     public EconomyResponse withdrawPlayer(String s, String s1, double v) {
         return withdrawPlayer(s, v);
@@ -210,6 +218,7 @@ public class VaultEconomyProvider implements Economy {
      * @param v amount
      * @deprecated
      */
+    @Deprecated
     @Override
     public EconomyResponse depositPlayer(String s, double v) {
         OfflinePlayer player = resolvePlayer(s);
@@ -238,6 +247,7 @@ public class VaultEconomyProvider implements Economy {
      * @param v  amount
      * @deprecated
      */
+    @Deprecated
     @Override
     public EconomyResponse depositPlayer(String s, String s1, double v) {
         return depositPlayer(s, v);
@@ -259,6 +269,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s1 player name
      * @deprecated
      */
+    @Deprecated
     @Override
     public EconomyResponse createBank(String s, String s1) {
         return bankNotSupported();
@@ -299,6 +310,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s1 player name
      * @deprecated
      */
+    @Deprecated
     @Override
     public EconomyResponse isBankOwner(String s, String s1) {
         return bankNotSupported();
@@ -314,6 +326,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s1 player name
      * @deprecated
      */
+    @Deprecated
     @Override
     public EconomyResponse isBankMember(String s, String s1) {
         return bankNotSupported();
@@ -335,6 +348,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s player name
      * @deprecated
      */
+    @Deprecated
     @Override
     public boolean createPlayerAccount(String s) {
         OfflinePlayer player = resolvePlayer(s);
@@ -354,6 +368,7 @@ public class VaultEconomyProvider implements Economy {
      * @param s1 world name (ignored)
      * @deprecated
      */
+    @Deprecated
     @Override
     public boolean createPlayerAccount(String s, String s1) {
         return createPlayerAccount(s);

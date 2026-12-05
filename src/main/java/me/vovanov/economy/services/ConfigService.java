@@ -6,6 +6,8 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.ApiStatus;
 
+import java.util.UUID;
+
 public class ConfigService {
 
     private String botToken = "";
@@ -14,6 +16,8 @@ public class ConfigService {
     private Material currencyMaterial = Material.DEEPSLATE_DIAMOND_ORE;
     private String currencyAlias = "DO";
     private int atmRadius = 4;
+    private UUID bankAccountUUID = UUID.fromString("00000000-0000-0000-0000-000000000001");
+    private double overdueInterestMultiplier = 2.0;
 
     private static final ConfigService service = new ConfigService();
 
@@ -63,6 +67,14 @@ public class ConfigService {
         return this.channelId;
     }
 
+    public double getOverdueInterestMultiplier() {
+        return overdueInterestMultiplier;
+    }
+
+    public UUID getBankAccountUUID() {
+        return bankAccountUUID;
+    }
+
     /**
      * Reloads the config and fetches values from the disc.<br>
      * If any of the values are invalid, the default values will be used
@@ -79,16 +91,13 @@ public class ConfigService {
         FileConfiguration config = plugin.getConfig();
 
         botToken = config.getString("bot-token", botToken);
-
         channelId = config.getLong("channel-id", channelId);
-
         currencyMaterial = getMaterial(config, "currency", Material.DEEPSLATE_DIAMOND_ORE);
-
         currencyAlias = getCurrencyAlias(config);
-
         atmBlock = getMaterial(config, "atm-block", Material.LODESTONE);
-
         atmRadius = getAtmRadius(config);
+        overdueInterestMultiplier = config.getDouble("overdue-interest-multiplier", overdueInterestMultiplier);
+        bankAccountUUID = UUID.fromString(config.getString("bank-account-uuid", bankAccountUUID.toString()));
     }
 
     private Material getMaterial(FileConfiguration config, String path, Material defaultValue) {
