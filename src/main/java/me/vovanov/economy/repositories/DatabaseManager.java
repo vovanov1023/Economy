@@ -34,7 +34,7 @@ public class DatabaseManager {
      * @return The Connection object
      * @throws SQLException in case of an error while connecting
      */
-    public synchronized Connection getConnection() throws SQLException {
+    public Connection getConnection() throws SQLException {
         return dataSource.getConnection();
     }
 
